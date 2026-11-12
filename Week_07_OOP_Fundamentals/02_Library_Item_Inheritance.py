@@ -21,5 +21,38 @@ def main():
     pass
 
 
+class Item:
+    def __init__(self,title,year):
+        self.title = title
+        self.year = year
+    
+    def info(self):
+        pass
+
+
+
+class Book(Item):
+    def __init__(self,title,year,author):
+        super().__init__(title,year)
+        self.author = author
+
+    def info(self):
+        print(F"Book title {self.title} Year of Publishing {self.year} Author {self.author}")
+
+class DVD(Item):
+    def __init__(self,title,year,director):
+        super().__init__(title,year)
+        self.director = director
+
+    def info(self):
+        print(F"Movie title {self.title} Year of release {self.year} Director {self.director}")
+        
+
+
+
 if __name__ == "__main__":
     main()
+    book1 = Book("blue","1020","james")
+    dvd1 = DVD("green","20202","john")
+    for i in (book1, dvd1):
+        i.info()

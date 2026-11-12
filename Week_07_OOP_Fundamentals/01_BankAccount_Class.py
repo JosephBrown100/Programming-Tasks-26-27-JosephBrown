@@ -16,13 +16,57 @@ TODO:
 - Fill in functions
 - Add demonstration code under `if __name__ == "__main__":`
 """
+import datetime
 
-def main():
-    # TODO: Write demonstration/testing code
-    # If you want to delete all the code here and work just with a blank file go ahead, remember anything under the if __name__=="__main__":
-    # will only run if this module is being run directly. So used this subprocedure to carry out testing if it is going to be an imported file.
-    pass
+class Bankaccount:
+    def __init__(self,o,b):
+        self.owner = o
+        self.balance = float(b)
+        self.log = []
+
+    def deposit(self):
+        time = datetime.datetime.now().strftime("%Y/%m/%d %H:%M")
+        amount = float(input("How much money to add\n"))
+        self.balance += amount
+        self.log.append("deposited:" + str(amount) + " " + time) 
+
+    def withdraw(self):
+        time = datetime.datetime.now().strftime("%Y/%m/%d %H:%M")
+        amount = float(input("How much money to withdrawn\n"))
+        if amount <= self.balance:
+            self.balance -= amount
+            self.log.append("withdrew:" + str(amount) + " " + time)
+        else:
+            print("you do not have enough money. you only have:", self.balance)
+
+    def getbalance(self):
+        print(self.balance)
+
+    def getlog(self):
+        print(self.log)
+
+def datainput():
+    name = input("Enter your name\n")
+    balance = float(input("what is the balance\n"))
+    account = Bankaccount(name,balance)
+    return account
+
+    
+def menu(account, decision):
+    while decision.upper() != "NONE":
+        if decision.upper() == "DEPOSIT":
+            account.deposit()
+        elif decision.upper() == "WITHDRAW":
+            account.withdraw()
+        elif decision.upper() == "GET BALANCE":
+            account.getbalance()
+        elif decision.upper() == "GET LOG":
+            account.getlog()
+        else:
+            print("Invalid entry, retry")
+        decision = input("enter 'Deposit' to add to balance, enter 'withdraw' to withdraw from balance, enter 'get balance' to see balance, enter 'get log' to get the log of transactions\n")
+
 
 
 if __name__ == "__main__":
-    main()
+    menu(datainput(), input("enter 'Deposit' to add to balance, enter 'withdraw' to withdraw from balance, enter 'get balance' to see balance, enter 'get log' to get the log of transactions\n"))    
