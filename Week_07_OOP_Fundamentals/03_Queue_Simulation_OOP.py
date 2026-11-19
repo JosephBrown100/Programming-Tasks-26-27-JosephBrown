@@ -55,8 +55,8 @@ class queue:
 if __name__ == "__main__":
     main()
     till = queue()
-    for i in range(30):
-        wait_time = r.uniform(2,4.0)
+    for i in range(300):
+        wait_time = r.uniform(2,3.0)
         t.sleep(wait_time)
         
         action = r.randint(1,2)

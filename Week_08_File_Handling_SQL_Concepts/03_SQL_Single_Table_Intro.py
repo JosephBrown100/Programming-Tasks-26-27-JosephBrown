@@ -12,6 +12,24 @@ TODO:
 - Fill in functions
 - Add demonstration code under `if __name__ == "__main__":`
 """
+import sqlite3
+
+conn = sqlite3.connect("Programming-Tasks-26-27-JosephBrown\\Week_08_File_Handling_SQL_Concepts\\file.sqli")
+cursor = conn.cursor()
+cursor.execute("SELECT name FROM Tasks")
+print(cursor.fetchall())
+cursor.execute("SELECT count(*) AS owner FROM Tasks")
+print(cursor.fetchall())
+
+cursor.execute("INSERT INTO Tasks (id, name, owner) VALUES (4, 'guitar practice', 'Bob');")
+conn.commit()
+
+cursor.execute("SELECT * FROM Tasks")
+data = cursor.fetchall()
+for item in data:
+    print(item)
+
+conn.close()
 
 def main():
     # TODO: Write demonstration/testing code
