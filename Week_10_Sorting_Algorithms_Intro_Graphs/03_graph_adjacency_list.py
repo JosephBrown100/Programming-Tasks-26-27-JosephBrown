@@ -20,5 +20,45 @@ def main():
     pass
 
 
+class Graph:
+    def __init__(self):
+        self.graph = {}
+
+    def add_node(self, node):
+        if node not in self.graph:
+            self.graph[node] = []
+
+    def add_edge(self, node1, node2):
+        self.add_node(node1)
+        self.add_node(node2) 
+        if node2 not in self.graph[node1]:
+            self.graph[node1].append(node2)
+            if node1 != node2:    
+                self.graph[node2].append(node1)
+
+    def print_neighbour(self,node):
+        if node in self.graph:
+            print(F"neighbours of {node} are: {self.graph[node]}")
+        else:
+            print(F"{node} does not exist in graph")
+
+
+
 if __name__ == "__main__":
     main()
+    g = Graph()
+    for node in ["a","b","c","d"]:
+        g.add_node(node)
+
+    g.add_edge("a","b")
+    g.add_edge("a","c")
+    g.add_edge("a","d")
+    g.add_edge("b","b")
+    g.add_edge("b","d")
+    g.add_edge("c","b")
+    g.add_edge("c","d")
+
+    g.print_neighbour("a")
+    g.print_neighbour("b")
+    g.print_neighbour("c")
+    g.print_neighbour("d")
